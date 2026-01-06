@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IT Ticket Dashboard</title>
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    padding: 20px;
+}
+
+h2 {
+    color: #0b3c5d;
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #A80000;
+    color: white;
+}
+
+.status-open {
+    color: red;
+    font-weight: bold;
+}
+
+.status-in-progress {
+    color: orange;
+    font-weight: bold;
+}
+
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.start-btn {
+    background-color: #ff9800;
+    color: white;
+}
+
+.close-btn {
+    background-color: #4CAF50;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h2>IT Support Ticket Dashboard</h2>
+
+<table>
+<tr>
+    <th>Ticket ID</th>
+    <th>Employee</th>
+    <th>Department</th>
+    <th>Issue</th>
+    <th>Priority</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for t in tickets %}
+<tr>
+    <td>{{ t.ticket_id }}</td>
+    <td>{{ t.employee }}</td>
+    <td>{{ t.department }}</td>
+    <td>{{ t.issue }}</td>
+    <td>{{ t.priority }}</td>
+    <td>{{ t.description }}</td>
+    <td class="
+        {% if t.status == 'Open' %}status-open
+        {% elif t.status == 'In-Progress' %}status-in-progress
+        {% endif %}
+    ">
+        {{ t.status }}
+    </td>
+    <td>
+        {% if t.status == "Open" %}
+        <form method="post" action="/update_status">
+            <input type="hidden" name="ticket_id" value="{{ t.ticket_id }}">
+            <input type="hidden" name="status" value="In-Progress">
+            <button class="start-btn">Start</button>
+        </form>
+
+        {% elif t.status == "In-Progress" %}
+        <form method="post" action="/update_status">
+            <input type="hidden" name="ticket_id" value="{{ t.ticket_id }}">
+            <input type="hidden" name="status" value="Closed">
+            <button class="close-btn">Close</button>
+        </form>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

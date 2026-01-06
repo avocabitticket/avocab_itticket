@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IT Ticket System</title>
+
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Header */
+    .header {
+        background-color: #A80000;
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        align-items: center;
+    }
+
+    .header img {
+        height: 60px;
+        margin-right: 20px;
+    }
+
+    .company-details h1 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .company-details p {
+        margin: 3px 0 0;
+        font-size: 13px;
+    }
+
+    /* Main Container */
+    .container {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .ticket-box {
+        background-color: white;
+        width: 500px;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+    }
+
+    .ticket-box h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #0b3c5d;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 12px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    button {
+        width: 100%;
+        background-color: #A80000;
+        color: white;
+        padding: 10px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #062a42;
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 12px;
+        color: #666;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <img src="{{ url_for('static', filename='Logo.png') }}" alt="Company Logo">
+    <div class="company-details">
+        <h1>CHANDRESH CABLES LIMITED</h1>
+        <p>Block 1108, Village : Chhatral, Tal : Kalol, Dist : Gandhinagar – 382729 | Phone: +91 02764 232251, 233352</p>
+    </div>
+</div>
+
+<!-- Form -->
+<div class="container">
+    <div class="ticket-box">
+        <h2>Raise IT Support Ticket</h2>
+
+        <form action="http://localhost:5000/submit" method="post">
+
+    <input type="hidden" name="created_date" id="created_date">
+
+    <label>Employee Name</label>
+    <input type="text" name="name" required>
+
+    <label>Department</label>
+    <select name="department">
+        <option>Accounts</option>
+        <option>Sales</option>
+        <option>Production</option>
+        <option>HR / Admin</option>
+        <option>Quality Control</option>
+        <option>IT</option>
+    </select>
+
+    <label>Issue Type</label>
+    <select name="issue">
+        <option>Hardware</option>
+        <option>Software</option>
+        <option>Network</option>
+        <option>Email</option>
+    </select>
+
+    <label>Priority</label>
+    <select name="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select>
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <button type="submit">Submit Ticket</button>
+</form>
+
+<script>
+
+<script>
+function submitTicket() {
+    fetch("http://localhost:5000/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/form" },
+        body: JSON.stringify({
+            employeeName: document.getElementById("emp").value,
+            department: document.getElementById("dept").value,
+            issueType: document.getElementById("issue").value,
+            priority: document.getElementById("priority").value,
+            description: document.getElementById("desc").value
+        })
+    })
+    .then(res => res.form())
+    .then(data => alert("Ticket Created: " + data.ticketId));
+}
+</script>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    © 2025 Chandresh Cables Limited | Internal IT Support System
+</div>
+
+</body>
+</html>
